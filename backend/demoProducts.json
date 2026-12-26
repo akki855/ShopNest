@@ -1,0 +1,462 @@
+[
+  {
+    "name": "Amazon Echo Plus",
+    "description": "Bring music and voice controls to a bedside shelf.",
+    "category": "Electronics",
+    "price": 8999,
+    "stock": 15,
+    "imageUrl": "/shopnest-demo/99.webp",
+    "ratings": 4.9,
+    "numReviews": 24
+  },
+  {
+    "name": "Apple HomePod Mini Cosmic Grey",
+    "description": "Compact grey speaker for music in smaller rooms.",
+    "category": "Electronics",
+    "price": 10900,
+    "stock": 19,
+    "imageUrl": "/shopnest-demo/103.webp",
+    "ratings": 4.3,
+    "numReviews": 28
+  },
+  {
+    "name": "Beats Flex Wireless Earphones",
+    "description": "Wireless neckband earphones for commutes and calls.",
+    "category": "Electronics",
+    "price": 4499,
+    "stock": 23,
+    "imageUrl": "/shopnest-demo/107.webp",
+    "ratings": 4.7,
+    "numReviews": 32
+  },
+  {
+    "name": "iPhone 13 Pro",
+    "description": "A triple-camera phone for photo and video enthusiasts.",
+    "category": "Smartphones",
+    "price": 41999,
+    "stock": 10,
+    "imageUrl": "/shopnest-demo/123.webp",
+    "ratings": 4.3,
+    "numReviews": 48
+  },
+  {
+    "name": "Oppo A57",
+    "description": "An everyday handset for messaging and streaming.",
+    "category": "Smartphones",
+    "price": 10999,
+    "stock": 12,
+    "imageUrl": "/shopnest-demo/125.webp",
+    "ratings": 4.5,
+    "numReviews": 50
+  },
+  {
+    "name": "Oppo F19 Pro Plus",
+    "description": "A slim smartphone for social apps and mobile photography.",
+    "category": "Smartphones",
+    "price": 16499,
+    "stock": 13,
+    "imageUrl": "/shopnest-demo/126.webp",
+    "ratings": 4.6,
+    "numReviews": 51
+  },
+  {
+    "name": "Realme C35",
+    "description": "Large-screen handset for study videos and daily calls.",
+    "category": "Smartphones",
+    "price": 11999,
+    "stock": 15,
+    "imageUrl": "/shopnest-demo/128.webp",
+    "ratings": 4.8,
+    "numReviews": 53
+  },
+  {
+    "name": "Samsung Galaxy S10",
+    "description": "A compact Galaxy phone with a curved display.",
+    "category": "Smartphones",
+    "price": 15999,
+    "stock": 20,
+    "imageUrl": "/shopnest-demo/133.webp",
+    "ratings": 4.3,
+    "numReviews": 58
+  },
+  {
+    "name": "Apple MacBook Pro 14 Inch Space Grey",
+    "description": "A 14-inch notebook for coding and creative projects.",
+    "category": "Laptops",
+    "price": 169900,
+    "stock": 23,
+    "imageUrl": "/shopnest-demo/78.webp",
+    "ratings": 4.8,
+    "numReviews": 88
+  },
+  {
+    "name": "Asus Zenbook Pro Dual Screen Laptop",
+    "description": "A second display keeps tools in view while you work.",
+    "category": "Laptops",
+    "price": 149990,
+    "stock": 24,
+    "imageUrl": "/shopnest-demo/79.webp",
+    "ratings": 4.9,
+    "numReviews": 89
+  },
+  {
+    "name": "Huawei Matebook X Pro",
+    "description": "Slim travel laptop for presentations and documents.",
+    "category": "Laptops",
+    "price": 99990,
+    "stock": 25,
+    "imageUrl": "/shopnest-demo/80.webp",
+    "ratings": 4.0,
+    "numReviews": 90
+  },
+  {
+    "name": "Lenovo Yoga 920",
+    "description": "Convertible laptop for desk work and handwritten notes.",
+    "category": "Laptops",
+    "price": 54990,
+    "stock": 26,
+    "imageUrl": "/shopnest-demo/81.webp",
+    "ratings": 4.1,
+    "numReviews": 91
+  },
+  {
+    "name": "New DELL XPS 13 9300 Laptop",
+    "description": "Portable 13-inch computer for work on the move.",
+    "category": "Laptops",
+    "price": 79990,
+    "stock": 27,
+    "imageUrl": "/shopnest-demo/82.webp",
+    "ratings": 4.2,
+    "numReviews": 92
+  },
+  {
+    "name": "Blue & Black Check Shirt",
+    "description": "Blue and black checks pair well with dark denim.",
+    "category": "Men's Fashion",
+    "price": 999,
+    "stock": 28,
+    "imageUrl": "/shopnest-demo/83.webp",
+    "ratings": 4.3,
+    "numReviews": 93
+  },
+  {
+    "name": "Gigabyte Aorus Men Tshirt",
+    "description": "A graphic tee for casual weekends and gaming nights.",
+    "category": "Men's Fashion",
+    "price": 649,
+    "stock": 29,
+    "imageUrl": "/shopnest-demo/84.webp",
+    "ratings": 4.4,
+    "numReviews": 94
+  },
+  {
+    "name": "Man Plaid Shirt",
+    "description": "Layer this plaid shirt over a solid tee.",
+    "category": "Men's Fashion",
+    "price": 1199,
+    "stock": 30,
+    "imageUrl": "/shopnest-demo/85.webp",
+    "ratings": 4.5,
+    "numReviews": 10
+  },
+  {
+    "name": "Man Short Sleeve Shirt",
+    "description": "A short-sleeve button-up for warm days.",
+    "category": "Men's Fashion",
+    "price": 799,
+    "stock": 31,
+    "imageUrl": "/shopnest-demo/86.webp",
+    "ratings": 4.6,
+    "numReviews": 11
+  },
+  {
+    "name": "Men Check Shirt",
+    "description": "Everyday checked shirt for relaxed office outfits.",
+    "category": "Men's Fashion",
+    "price": 949,
+    "stock": 3,
+    "imageUrl": "/shopnest-demo/87.webp",
+    "ratings": 4.7,
+    "numReviews": 12
+  },
+  {
+    "name": "Blue Frock",
+    "description": "A blue frock with a flowing skirt.",
+    "category": "Women's Fashion",
+    "price": 1199,
+    "stock": 20,
+    "imageUrl": "/shopnest-demo/162.webp",
+    "ratings": 4.2,
+    "numReviews": 87
+  },
+  {
+    "name": "Girl Summer Dress",
+    "description": "A lightweight summer dress for sunny afternoons.",
+    "category": "Women's Fashion",
+    "price": 899,
+    "stock": 21,
+    "imageUrl": "/shopnest-demo/163.webp",
+    "ratings": 4.3,
+    "numReviews": 88
+  },
+  {
+    "name": "Gray Dress",
+    "description": "A simple grey dress to pair with colourful accessories.",
+    "category": "Women's Fashion",
+    "price": 1599,
+    "stock": 22,
+    "imageUrl": "/shopnest-demo/164.webp",
+    "ratings": 4.4,
+    "numReviews": 89
+  },
+  {
+    "name": "Short Frock",
+    "description": "A short dress for casual outings.",
+    "category": "Women's Fashion",
+    "price": 999,
+    "stock": 23,
+    "imageUrl": "/shopnest-demo/165.webp",
+    "ratings": 4.5,
+    "numReviews": 90
+  },
+  {
+    "name": "Tartan Dress",
+    "description": "A patterned tartan dress with a classic silhouette.",
+    "category": "Women's Fashion",
+    "price": 1499,
+    "stock": 24,
+    "imageUrl": "/shopnest-demo/166.webp",
+    "ratings": 4.6,
+    "numReviews": 91
+  },
+  {
+    "name": "Nike Air Jordan 1 Red And Black",
+    "description": "A red and black high-top with basketball styling.",
+    "category": "Footwear",
+    "price": 12995,
+    "stock": 4,
+    "imageUrl": "/shopnest-demo/88.webp",
+    "ratings": 4.8,
+    "numReviews": 13
+  },
+  {
+    "name": "Puma Future Rider Trainers",
+    "description": "Retro trainers with a low profile for daily wear.",
+    "category": "Footwear",
+    "price": 5499,
+    "stock": 6,
+    "imageUrl": "/shopnest-demo/90.webp",
+    "ratings": 4.0,
+    "numReviews": 15
+  },
+  {
+    "name": "Sports Sneakers Off White & Red",
+    "description": "Off-white trainers with contrasting red details.",
+    "category": "Footwear",
+    "price": 2499,
+    "stock": 7,
+    "imageUrl": "/shopnest-demo/91.webp",
+    "ratings": 4.1,
+    "numReviews": 16
+  },
+  {
+    "name": "Black & Brown Slipper",
+    "description": "Two-tone slip-ons for relaxed days at home.",
+    "category": "Footwear",
+    "price": 699,
+    "stock": 14,
+    "imageUrl": "/shopnest-demo/185.webp",
+    "ratings": 4.5,
+    "numReviews": 25
+  },
+  {
+    "name": "Annibale Colombo Sofa",
+    "description": "A statement sofa for a spacious living room.",
+    "category": "Home & Furniture",
+    "price": 48999,
+    "stock": 15,
+    "imageUrl": "/shopnest-demo/12.webp",
+    "ratings": 4.2,
+    "numReviews": 22
+  },
+  {
+    "name": "Bedside Table African Cherry",
+    "description": "Compact cherry-finish table for bedside essentials.",
+    "category": "Home & Furniture",
+    "price": 3299,
+    "stock": 16,
+    "imageUrl": "/shopnest-demo/13.webp",
+    "ratings": 4.3,
+    "numReviews": 23
+  },
+  {
+    "name": "House Showpiece Plant",
+    "description": "A small decorative plant for desks and bookshelves.",
+    "category": "Home & Furniture",
+    "price": 599,
+    "stock": 19,
+    "imageUrl": "/shopnest-demo/45.webp",
+    "ratings": 4.5,
+    "numReviews": 55
+  },
+  {
+    "name": "Table Lamp",
+    "description": "Add a pool of light to a reading corner.",
+    "category": "Home & Furniture",
+    "price": 1499,
+    "stock": 21,
+    "imageUrl": "/shopnest-demo/47.webp",
+    "ratings": 4.7,
+    "numReviews": 57
+  },
+  {
+    "name": "Brown Leather Belt Watch",
+    "description": "Classic dial with a brown strap for everyday outfits.",
+    "category": "Watches",
+    "price": 1999,
+    "stock": 9,
+    "imageUrl": "/shopnest-demo/93.webp",
+    "ratings": 4.3,
+    "numReviews": 18
+  },
+  {
+    "name": "Apple Watch Series 4 Gold",
+    "description": "Gold-tone smartwatch for activity and notifications.",
+    "category": "Watches",
+    "price": 12900,
+    "stock": 22,
+    "imageUrl": "/shopnest-demo/106.webp",
+    "ratings": 4.6,
+    "numReviews": 31
+  },
+  {
+    "name": "Watch Gold for Women",
+    "description": "Gold-tone accessory for festive occasions.",
+    "category": "Watches",
+    "price": 2499,
+    "stock": 22,
+    "imageUrl": "/shopnest-demo/193.webp",
+    "ratings": 4.3,
+    "numReviews": 33
+  },
+  {
+    "name": "Women's Wrist Watch",
+    "description": "A versatile wristwatch for work or evenings out.",
+    "category": "Watches",
+    "price": 1799,
+    "stock": 23,
+    "imageUrl": "/shopnest-demo/194.webp",
+    "ratings": 4.4,
+    "numReviews": 34
+  },
+  {
+    "name": "Longines Master Collection",
+    "description": "Traditional dress watch with a detailed dial.",
+    "category": "Watches",
+    "price": 224000,
+    "stock": 10,
+    "imageUrl": "/shopnest-demo/94.webp",
+    "ratings": 4.4,
+    "numReviews": 19
+  },
+  {
+    "name": "Essence Mascara Lash Princess",
+    "description": "Dark mascara for a defined lash look.",
+    "category": "Beauty & Personal Care",
+    "price": 449,
+    "stock": 4,
+    "imageUrl": "/shopnest-demo/1.webp",
+    "ratings": 4.1,
+    "numReviews": 11
+  },
+  {
+    "name": "Eyeshadow Palette with Mirror",
+    "description": "A selection of eye colours with a built-in mirror.",
+    "category": "Beauty & Personal Care",
+    "price": 799,
+    "stock": 5,
+    "imageUrl": "/shopnest-demo/2.webp",
+    "ratings": 4.2,
+    "numReviews": 12
+  },
+  {
+    "name": "Red Lipstick",
+    "description": "Bold red lip colour for an evening look.",
+    "category": "Beauty & Personal Care",
+    "price": 399,
+    "stock": 7,
+    "imageUrl": "/shopnest-demo/4.webp",
+    "ratings": 4.4,
+    "numReviews": 14
+  },
+  {
+    "name": "Attitude Super Leaves Hand Soap",
+    "description": "Pump hand soap for the bathroom or kitchen.",
+    "category": "Beauty & Personal Care",
+    "price": 349,
+    "stock": 5,
+    "imageUrl": "/shopnest-demo/118.webp",
+    "ratings": 4.8,
+    "numReviews": 43
+  },
+  {
+    "name": "Olay Ultra Moisture Shea Butter Body Wash",
+    "description": "Shea butter body wash for a daily shower.",
+    "category": "Beauty & Personal Care",
+    "price": 699,
+    "stock": 6,
+    "imageUrl": "/shopnest-demo/119.webp",
+    "ratings": 4.9,
+    "numReviews": 44
+  },
+  {
+    "name": "Basketball",
+    "description": "A basketball for shooting drills and practice games.",
+    "category": "Sports & Fitness",
+    "price": 999,
+    "stock": 27,
+    "imageUrl": "/shopnest-demo/140.webp",
+    "ratings": 4.0,
+    "numReviews": 65
+  },
+  {
+    "name": "Cricket Ball",
+    "description": "Cricket ball for net practice with protective gear.",
+    "category": "Sports & Fitness",
+    "price": 399,
+    "stock": 29,
+    "imageUrl": "/shopnest-demo/142.webp",
+    "ratings": 4.2,
+    "numReviews": 67
+  },
+  {
+    "name": "Cricket Bat",
+    "description": "A traditional bat for batting drills at the nets.",
+    "category": "Sports & Fitness",
+    "price": 2499,
+    "stock": 30,
+    "imageUrl": "/shopnest-demo/143.webp",
+    "ratings": 4.3,
+    "numReviews": 68
+  },
+  {
+    "name": "Football",
+    "description": "A football for passing drills and friendly matches.",
+    "category": "Sports & Fitness",
+    "price": 849,
+    "stock": 5,
+    "imageUrl": "/shopnest-demo/147.webp",
+    "ratings": 4.7,
+    "numReviews": 72
+  },
+  {
+    "name": "Tennis Racket",
+    "description": "A tennis racket for rallies and weekend practice.",
+    "category": "Sports & Fitness",
+    "price": 2199,
+    "stock": 10,
+    "imageUrl": "/shopnest-demo/152.webp",
+    "ratings": 4.2,
+    "numReviews": 77
+  }
+]
