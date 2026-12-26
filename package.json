@@ -1,7 +1,7 @@
 {
   "name": "shopnest",
   "version": "1.0.0",
-  "author": "Shivansh Vasu",
+  "author": "Ankit Gupta",
   "description": "Full-Stack MERN E-Commerce App",
   "scripts": {
     "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
@@ -13,6 +13,7 @@
     "seed": "npm --prefix backend run seed"
   },
   "dependencies": {
-    "concurrently": "^8.2.1"
+    "concurrently": "^8.2.1",
+    "nodemailer": "^10.3.1"
   }
 }

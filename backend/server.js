@@ -4,9 +4,9 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const path = require('path');
 
+//dotenv.config();
+//connectDB();
 dotenv.config();
-connectDB();
-
 const app = express();
 
 // Set CORS for frontend URL / allow single-node deploy
@@ -36,5 +36,26 @@ if (process.env.NODE_ENV === 'production') {
   });
 }
 
+//const PORT = process.env.PORT || 5000;
+//app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } //catch (error) {
+   // console.error('Failed to start server:', error.message);
+    //process.exit(1);
+
+       catch (error) {
+    console.error(`MongoDB connection failed: ${error.message}`);
+    throw error;
+       }
+  
+};
+
+startServer();

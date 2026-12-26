@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const bcrypt = require('bcryptjs');
@@ -7,20 +8,21 @@ const connectDB = require('./config/db');
 
 dotenv.config();
 
-connectDB();
-
 const importData = async () => {
   try {
+    await connectDB();
+
+    // WARNING: These delete all users and products
     await User.deleteMany();
     await Product.deleteMany();
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash('password123', salt);
-    
-    const adminUser = await User.create({
+
+    await User.create({
       name: 'Admin User',
       email: 'admin@shopnest.com',
-      password: hashedPassword,
+      password: hashedPassword,//password123
       role: 'admin'
     });
 
@@ -38,7 +40,7 @@ const importData = async () => {
       {
         name: 'Minimalist Modern Chair',
         description: 'A stylish and comfortable addition to any contemporary living room.',
-        price: 150.00,
+        price: 150,
         category: 'Furniture',
         stock: 30,
         imageUrl: 'https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
@@ -58,7 +60,7 @@ const importData = async () => {
       {
         name: 'Classic White Sneakers',
         description: 'Versatile and comfortable, a staple for any casual outfit.',
-        price: 85.00,
+        price: 85,
         category: 'Clothing',
         stock: 50,
         imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
@@ -68,11 +70,11 @@ const importData = async () => {
     ];
 
     await Product.insertMany(products);
-    
-    console.log('✅ Data Imported Successfully!');
-    process.exit();
+
+    console.log('Data imported successfully!');
+    process.exit(0);
   } catch (error) {
-    console.error(`❌ Error with data import: ${error.message}`);
+    console.error(`Error importing data: ${error.message}`);
     process.exit(1);
   }
 };
