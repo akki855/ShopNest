@@ -1,0 +1,9 @@
+.sn-recover .auth-form {max-width:460px;padding:clamp(20px,5vw,40px);overflow-wrap:anywhere}
+.sn-recover small {color:var(--sn-accent);letter-spacing:1.4px;font-weight:600}
+.sn-recover h2,.sn-recover .auth-form p {margin:0;text-align:left}
+.sn-recover label input {margin-top:7px;width:100%}
+.sn-recover .sn-code {text-align:center;letter-spacing:.35em;font-size:22px}
+.sn-recover button[type=button] {color:var(--sn-accent);text-align:left}
+.sn-recover button:disabled {cursor:default;opacity:.65}
+.sn-recover [role=alert] {color:var(--sn-danger)}
+.sn-recover .auth-form button.btn {background:#ff822e;color:#221408;padding:14px;font-weight:600}
