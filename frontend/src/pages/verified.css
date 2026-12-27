@@ -1,0 +1,9 @@
+.sn-reviews {scroll-margin-top:150px;background:var(--sn-panel);border:1px solid var(--sn-line);border-radius:20px;padding:clamp(16px,3vw,36px);margin-bottom:34px;overflow-wrap:anywhere}
+.sn-reviews article {border-top:1px solid var(--sn-line);margin-top:18px;padding-top:18px}
+.sn-reviews p {margin:12px 0;line-height:1.6;white-space:pre-wrap}
+.sn-reviews form {max-width:650px}
+.sn-reviews textarea {display:block;width:100%;background:var(--sn-bg);color:var(--sn-text);min-height:100px;padding:14px;border:1px solid var(--sn-line);border-radius:10px;font-size:16px}
+.sn-reviews article div,.sn-reviews a,.sn-reviews .review-star {color:var(--sn-accent)}
+.sn-reviews .review-star {font-size:30px;width:42px;height:48px}
+.sn-reviews .sn-action {margin-right:18px}
+.sn-reviews button:disabled {opacity:.5;cursor:default}
