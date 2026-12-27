@@ -1,0 +1,22 @@
+.sh-help {position:fixed;bottom:16px;right:16px;z-index:110;color:var(--sn-text);font-size:15px}
+.sh-help button,.sh-help input {background:var(--sn-bg);border:1px solid var(--sn-line);border-radius:12px;color:inherit;padding:10px;font:inherit}
+.sh-help button {cursor:pointer}
+.sh-help section {width:min(404px,calc(100vw - 32px));height:min(560px,calc(100dvh - 94px));display:flex;flex-direction:column;background:var(--sn-panel);border:1px solid var(--sn-line);border-radius:20px;box-shadow:0 16px 50px #0004;margin-bottom:10px;overflow:hidden}
+.sh-help header,.sh-help form,.sh-help article,.sh-help article a,.sh-ideas {display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sh-help header,.sh-help form {padding:12px 16px;background:var(--sn-bg)}
+.sh-help header strong {font-size:18px}
+.sh-help header button {font-size:24px;padding:0 9px}
+.sh-help input {min-width:0;flex:1;background:var(--sn-panel);font-size:16px}
+.sh-scroll {overflow:auto;padding:16px;flex:1;overscroll-behavior:contain;overflow-wrap:anywhere}
+.sh-help p {margin:6px 0 14px;line-height:1.5;color:var(--sn-muted)}
+.sh-help .sh-question {color:var(--sn-text);padding:12px;background:var(--sn-bg);border-radius:12px;margin-top:20px}
+.sh-ideas {flex-wrap:wrap;justify-content:flex-start}
+.sh-ideas button,.sh-help article button {font-size:13px}
+.sh-help article {padding:12px 0;border-top:1px solid var(--sn-line)}
+.sh-help img {width:52px;height:52px;object-fit:contain;border-radius:8px;background:white}
+.sh-help .sh-toggle,.sh-help form button,.sh-help button[aria-pressed=true] {background:#ff842e;color:#221408;font-weight:600;border:none}
+.sh-help .sh-toggle {display:block;margin-left:auto;padding:12px 18px;border-radius:28px;box-shadow:0 4px 16px #0002}
+.sh-help b {color:var(--sn-accent)}
+.sh-compare {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:var(--sn-bg);border-radius:12px;margin-bottom:12px;line-height:1.55}
+.sh-compare b {grid-column:1/-1}
+.sh-help button:hover {border-color:var(--sn-accent)}
