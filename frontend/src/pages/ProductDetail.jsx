@@ -30,7 +30,8 @@ function Item({id,owner}){
   const savedKey='sn-saved:'+owner;
   const recentKey='sn-history:'+owner;
   const [saved,setSaved]=useState(()=>read(savedKey));
-  const [recent,setRecent]=useState(()=>read(recentKey).filter(x=>x!==id));
+  // const [recent,setRecent]=useState(()=>read(recentKey).filter(x=>x!==id));
+  const [recent]=useState(()=>read(recentKey).filter(x=>x!==id));
   const [catalog,setCatalog]=useState([]);
   const [p,setProduct]=useState(null);
   const [error,setError]=useState('');
