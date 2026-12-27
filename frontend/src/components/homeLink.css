@@ -1,0 +1,12 @@
+.sn-head .sn-home {display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:40px;border-radius:10px}
+.sn-head .sn-home[aria-current=page],.sn-head .sn-home:hover {color:var(--sn-accent);background:rgba(249,115,22,.12)}
+.sn-head .sn-home:focus-visible {outline:2px solid var(--sn-accent)}
+@media(max-width:480px){
+ .sn-head nav:has(.sn-home){gap:6px}
+ .sn-head nav .sn-logo{font-size:18px}
+}
+@media(max-width:400px){
+ .sn-head nav .sn-logo img{display:none}
+ .sn-head nav .sn-home{min-width:26px}
+}
+@media(max-width:340px){.sn-head nav .sn-logo{font-size:15px}.sn-head nav:has(.sn-home){gap:3px}}
