@@ -1,0 +1,13 @@
+.ob-box {position:relative;flex:none}
+.sn-head .ob-trigger {position:relative;display:grid;place-items:center;width:36px;height:40px}
+.ob-trigger span {position:absolute;top:0;right:-3px;background:#ff822e;color:#231507;font-size:11px;font-weight:700;border-radius:18px;min-width:17px;padding:2px 4px}
+.ob-panel {position:absolute;right:-80px;top:calc(100% + 10px);width:min(365px,94vw);max-height:65vh;overflow:auto;overscroll-behavior:contain;z-index:100;background:var(--sn-panel);color:var(--sn-text);border:1px solid var(--sn-line);box-shadow:0 16px 50px #0003;border-radius:16px;font-size:15px;text-align:left}
+.ob-top,.ob-panel p,.ob-row,.ob-history {display:block;padding:16px 18px}
+.ob-top {position:sticky;top:0;background:var(--sn-panel);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ob-row,.ob-history {border-top:1px solid var(--sn-line)}
+.ob-row:hover {background:var(--sn-bg)}
+.ob-panel small {display:block;color:var(--sn-muted);margin-top:6px;font-weight:400}
+.ob-panel em,.sn-head .ob-panel button,.ob-history {color:var(--sn-accent);font-size:14px}
+.ob-panel em {margin-left:12px;font-style:normal}
+@media(max-width:760px){.ob-box{position:static}.ob-panel{right:3vw;top:calc(100% + 4px)}}
+@media(max-width:420px){.sn-head nav:has(.ob-box){gap:6px}.sn-head .sn-logo{font-size:18px}.sn-head .sn-logo img{width:22px;margin-right:0}}
