@@ -1,0 +1,16 @@
+.sn-delivery form {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:24px}
+.sn-delivery fieldset,.sn-delivery section {min-width:0;background:var(--sn-panel);border:1px solid var(--sn-line);padding:clamp(16px,3vw,32px);border-radius:18px}
+.sn-delivery label {display:block;margin-bottom:16px}
+.sn-delivery h3 {font-size:22px}
+.sn-delivery fieldset h3:nth-last-of-type(1){margin-top:30px}
+.sn-fields {display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.sn-fields label:nth-child(3){grid-column:1/-1}
+.sn-fields input {margin-top:8px;padding:13px;border-radius:10px;border:1px solid var(--sn-line);background:var(--sn-bg);color:inherit;font-size:16px;width:100%}
+.sn-delivery input {accent-color:#f97316}
+.sn-delivery fieldset button {color:var(--sn-accent);text-align:left;padding:6px 0}
+.sn-address {display:flex;justify-content:space-between;gap:12px;margin-bottom:15px;overflow-wrap:anywhere}
+.sn-delivery .sn-action {width:100%;margin:16px 0}
+.sn-delivery button:disabled {opacity:.6;cursor:wait}
+.sn-delivery p {color:var(--sn-muted)}
+.sn-delivery [role=status]{padding:14px;border:1px solid var(--sn-accent);margin-bottom:14px;border-radius:10px}
+@media(max-width:820px){.sn-delivery form,.sn-fields{grid-template-columns:minmax(0,1fr)}}
