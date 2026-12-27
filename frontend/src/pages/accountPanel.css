@@ -1,0 +1,10 @@
+.sn-settings form,.sn-settings nav,.sn-settings [role=status] {flex-basis:100%;min-width:0}
+.sn-settings nav {display:flex;flex-wrap:wrap;gap:12px}
+.sn-settings fieldset {border:0;border-top:1px solid var(--sn-line);padding:18px 0 0;min-width:0}
+.sn-settings fieldset nav {margin-top:18px}
+.sn-settings label {display:block;max-width:510px;margin-bottom:18px}
+.sn-settings input {display:block;width:100%;font-size:16px;background:var(--sn-bg);color:var(--sn-text);border:1px solid var(--sn-line);border-radius:10px;padding:12px;margin-top:6px}
+.sn-profile .sn-settings nav button,.sn-profile .sn-settings fieldset button {color:var(--sn-accent)}
+.sn-profile .sn-settings nav button:first-child {background:#ff822e;color:#221408;border-color:transparent;font-weight:600}
+.sn-settings button:disabled {opacity:.55}
+.sn-settings img.sn-avatar {object-fit:cover;display:block}
