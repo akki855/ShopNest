@@ -1,0 +1,6 @@
+.sn-pin{margin:16px 0;padding:16px;border:1px solid var(--sn-line);border-radius:15px;background:var(--sn-panel);color:var(--sn-text);font-size:16px;line-height:1.55}
+.sn-pin label{display:block;font-weight:600;margin:0 0 6px}
+.sn-pin input,.sn-pin select{display:block;width:100%;box-sizing:border-box;min-height:44px;margin:6px 0;padding:10px 12px;background:var(--sn-bg);color:var(--sn-text);border:1px solid var(--sn-line);border-radius:10px;font:inherit}
+.sn-pin strong,.sn-pin button{color:var(--sn-accent)}
+.sn-pin button{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+.sn-pin small{color:var(--sn-muted)}
