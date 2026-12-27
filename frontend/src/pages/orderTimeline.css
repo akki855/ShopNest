@@ -1,0 +1,23 @@
+.ot-card {border-top:1px solid var(--sn-line);padding:24px 0}
+.ot-head,.ot-card ol {display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.ot-card ol {padding:0;list-style:none;margin:22px 0}
+.ot-card li {flex:1;min-width:110px;padding-top:10px;border-top:4px solid var(--sn-line);color:var(--sn-muted)}
+.ot-card li.ot-done {color:var(--sn-accent);border-color:currentColor;font-weight:600}
+.ot-card li span {display:block;font-size:13px;color:var(--sn-muted);font-weight:400}
+.ot-card details {padding:12px 0;overflow:auto}
+.ot-card summary {cursor:pointer}
+.sn-profile .ot-card button {margin:10px 10px 0 0}
+.sn-profile .ot-card button:first-of-type {color:var(--sn-accent)}
+.ot-paper {line-height:1.6;padding:16px 0;font-size:15px;overflow-wrap:anywhere}
+.ot-paper table {width:100%;border-collapse:collapse;margin:16px 0}
+.ot-paper th,.ot-paper td {border-bottom:1px solid #9998;text-align:right;padding:8px}
+.ot-paper :is(td,th):first-child {text-align:left}
+.ot-print {display:none}
+@media(max-width:540px){.ot-card ol{flex-direction:column}.ot-paper{min-width:420px}}
+@media print {
+ body:has(>.ot-print)>:not(.ot-print){display:none!important}
+ body:has(>.ot-print){background:white!important;color:black!important}
+ .ot-print{display:block}
+ .ot-print .ot-paper>strong:first-child {font-size:25px}
+ .ot-print tr{break-inside:avoid}
+}

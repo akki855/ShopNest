@@ -1,3 +1,4 @@
+// SHOPNEST TRACK V1
 // SHOPNEST CHECKOUT V1
 const mongoose = require('mongoose');
 
@@ -22,12 +23,15 @@ const orderSchema = new mongoose.Schema({
   paymentMethod: String, paymentStatus: String, coupon: String,
   subtotal: Number, discount: Number, delivery: Number,
   paymentId: { type: String },
-  status: { type: String, enum: ['Pending', 'Shipped', 'Delivered'], default: 'Pending' },
+  shippedAt: Date, deliveredAt: Date, cancelledAt: Date,
+  status: { type: String, enum: ['Pending', 'Shipped', 'Delivered', 'Cancelled'], default: 'Pending' },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Order', orderSchema);
 
+
 // PREVIOUS VERSION
+// // SHOPNEST CHECKOUT V1
 // const mongoose = require('mongoose');
 // 
 // const orderSchema = new mongoose.Schema({
@@ -41,15 +45,44 @@ module.exports = mongoose.model('Order', orderSchema);
 //   ],
 //   totalAmount: { type: Number, required: true },
 //   address: {
+//     phone: String, state: String,
 //     fullName: { type: String, required: true },
 //     street: { type: String, required: true },
 //     city: { type: String, required: true },
 //     postalCode: { type: String, required: true },
 //     country: { type: String, required: true }
 //   },
+//   paymentMethod: String, paymentStatus: String, coupon: String,
+//   subtotal: Number, discount: Number, delivery: Number,
 //   paymentId: { type: String },
 //   status: { type: String, enum: ['Pending', 'Shipped', 'Delivered'], default: 'Pending' },
 // }, { timestamps: true });
 // 
 // module.exports = mongoose.model('Order', orderSchema);
 // 
+// // PREVIOUS VERSION
+// // const mongoose = require('mongoose');
+// // 
+// // const orderSchema = new mongoose.Schema({
+// //   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+// //   items: [
+// //     {
+// //       productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+// //       qty: { type: Number, required: true },
+// //       price: { type: Number, required: true }
+// //     }
+// //   ],
+// //   totalAmount: { type: Number, required: true },
+// //   address: {
+// //     fullName: { type: String, required: true },
+// //     street: { type: String, required: true },
+// //     city: { type: String, required: true },
+// //     postalCode: { type: String, required: true },
+// //     country: { type: String, required: true }
+// //   },
+// //   paymentId: { type: String },
+// //   status: { type: String, enum: ['Pending', 'Shipped', 'Delivered'], default: 'Pending' },
+// // }, { timestamps: true });
+// // 
+// // module.exports = mongoose.model('Order', orderSchema);
+// // 
