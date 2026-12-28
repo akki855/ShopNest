@@ -9,13 +9,17 @@ const generateToken = (id,version=0) => {
 
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body || {};
+    if (typeof password !== 'string' || password.trim().length < 12 || Buffer.byteLength(password) > 72)
+      return res.status(400).json({message:'Use at least 12 characters and at most 72 UTF-8 bytes.'});
+    if (typeof name !== 'string' || !name.trim() || name.length > 120 || typeof email !== 'string' || email.length > 254)
+      return res.status(400).json({message:'Check your name and email.'});
     
     if(typeof email!=='string'||typeof name!=='string'||typeof password!=='string'||
       !/^[-a-zA-Z0-9_.+]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
       return res.status(400).json({message:'Please check the registration fields.'});
     const userExists = await User.findOne({ email });
-    if (userExists) return res.status(400).json({ message: 'User already exists' });
+    if (userExists) return res.status(400).json({ message: 'Unable to register. Check your details or sign in.' });
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -42,13 +46,13 @@ const registerUser = async (req, res) => {
       res.status(400).json({ message: 'Invalid user data' });
     }
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: 'Account request failed. Please try again.' });
   }
 };
 
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
     if(typeof email!=='string'||typeof password!=='string')return res.status(400).json({message:'Invalid input.'});
     const user = await User.findOne({ email }).select('+sessionVersion');
 
@@ -64,16 +68,16 @@ const loginUser = async (req, res) => {
       res.status(401).json({ message: 'Invalid email or password' });
     }
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: 'Account request failed. Please try again.' });
   }
 };
 
 const getUsers = async (req, res) => {
   try {
-    const users = await User.find({}).select('-password');
+    const users = await User.find({}).select('name email role createdAt updatedAt profileImageUrl');
     res.json(users);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({ message: 'Account request failed. Please try again.' });
   }
 };
 
