@@ -1,20 +1,34 @@
 <div align="center">
   <img src="frontend/public/ShopNestLogo.png" width="84" alt="ShopNest shopping bag" />
   <h1>ShopNest</h1>
-  <p>A MERN storefront for browsing products, placing cash-on-delivery orders and managing inventory.</p>
+  <p>A MERN storefront with product comparison, simulated checkout, order tracking and inventory management.</p>
   <p><strong>React 18 · Vite 8 · Redux Toolkit · Express 5 · MongoDB</strong></p>
   <p><a href="https://shopnest-akki.onrender.com"><strong>Open live demo</strong></a> · <a href="https://shopnest-akki.onrender.com/shop">Browse products</a></p>
 </div>
 
-## Try the demo
+## Try a demo order
 
-Open **Ask ShopNest** and type “Phones under 20000”. Compare two products, add one to your cart and check a delivery PIN. You can explore checkout without placing an order. Submitting a cash-on-delivery order saves it and changes inventory.
+1. [Create an account](https://shopnest-akki.onrender.com/register) with **Use Demo Email**. Save the generated address if you want to sign in again. Demo addresses cannot receive password reset codes.
+2. Open **Ask ShopNest** and try “Phones under 20000”. Compare products, add one to the cart and enter a valid delivery PIN at checkout.
+3. Choose **Razorpay Demo** and select **Fill dummy card**, or choose **Student Bypass** to skip the card form. Use only the supplied dummy values.
+4. After confirmation, open **Profile → Order history → Demo orders**. Find the matching order ID, check its status or choose **Print / Save PDF** for a demo invoice.
 
-The first request after inactivity can take a minute. Email OTP and order confirmations need separate email setup.
+The first request after inactivity can take a minute. Demo orders remain available after signing out and back in. Use test details only.
 
-## How it works
+## Checkout modes
 
-A shopper can search for a phone within a budget, compare two models, check a delivery PIN and place an order. The server checks product prices and stock at checkout. The shopper can follow the order from their profile while an administrator manages fulfillment.
+| Method | What happens | Inventory |
+| --- | --- | --- |
+| Razorpay Demo | Simulates card success or failure locally. A successful simulation saves a demo order. | Unchanged |
+| Student Bypass | Saves a demo order without a card form. | Unchanged |
+| Cash on delivery | Creates a standard order with payment due on delivery. | Deducted on order creation |
+| Razorpay Test | Uses the optional Razorpay test gateway and server verification to create a standard test order. | Deducted on verified order creation |
+
+Neither demo method requires Razorpay keys. The server checks prices and availability, then stores successful demo orders in a separate MongoDB collection. They do not count toward sales or trigger real shipments. The card simulator sends no card details to the backend.
+
+Admins can open **Profile → Demo orders → Manage all demos** to advance orders from Confirmed to Processing, Shipped and Delivered. Customers can cancel their own demo orders while Confirmed or Processing.
+
+## Features
 
 | Area | Features |
 | --- | --- |
@@ -22,10 +36,14 @@ A shopper can search for a phone within a budget, compare two models, check a de
 | Ask ShopNest | Rule-based budget search and product comparison. Try “Compare Oppo A57 vs Realme C35”. |
 | Checkout | Saved addresses, Indian PIN lookup, delivery estimates, coupon pricing and cash on delivery |
 | Orders | Status notifications, eligible cancellations, stock restoration and printable demo invoices |
-| Account | JWT login, profile editing, password recovery by email OTP and product reviews |
+| Account | Demo email generation, JWT login, inline validation, password visibility toggle on login, profile editing, password recovery by email OTP and product reviews |
 | Administration | Product editing with live image previews, consistent category names, order management, customer directory and inventory metrics |
 
-Delivery estimates are illustrative. Online payments require separate Razorpay test credentials and verification. Use cash on delivery for the demo.
+## Authentication and security
+
+- Registration requires at least six characters. Login and registration show errors inside the form.
+- Express uses Helmet, authentication rate limits, input validation and role checks for admin routes.
+- Run `node backend/security-check.cjs` after installing dependencies to check the middleware locally.
 
 ## Product images and categories
 
@@ -41,6 +59,8 @@ The editor and shop treat `electronics` and `Electronics` as the same category. 
 | `frontend/src/components` | Navigation, order notifications, product cards and shopping assistant |
 | `frontend/src/admin` | Dashboard and administration screens |
 | `frontend/src/redux` and `frontend/src/context` | Cart state and user sessions |
+| `frontend/src/pages/DemoHistory.jsx` | Demo tracking, cancellation, admin status updates and printable invoices |
+| `backend/routes/demoOrders.js` | Authenticated demo order storage and status changes |
 | `backend/server.js` | Express entry point, API routes and production frontend |
 | `backend/routes` and `backend/controllers` | Authentication, catalogue, checkout, payments, orders and analytics |
 | `backend/models` and `backend/middleware` | MongoDB schemas and access checks |
@@ -65,7 +85,7 @@ Use Node.js 22.18 or a compatible release, npm and a MongoDB database that suppo
 | `NODE_ENV`, `PORT` | Use development and 5000 locally. In production use production and the host-provided port. |
 | `FRONTEND_URL` | Exact site origin including scheme, without a trailing slash |
 | `GMAIL_USER`, `GMAIL_PASS` | Gmail sender and app password for OTP delivery on SMTP-capable hosts |
-| `SHOPNEST_EMAIL` | Set to `true` to enable automatic order confirmations |
+| `SHOPNEST_EMAIL` | Set to `true` to enable email confirmations for standard orders |
 | `SHOPNEST_PINS` | Optional comma-separated serviceable PIN codes. Blank allows all recognized PINs. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Optional test payment credentials |
 
