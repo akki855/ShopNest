@@ -10,8 +10,8 @@ const generateToken = (id,version=0) => {
 const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body || {};
-    if (typeof password !== 'string' || password.trim().length < 12 || Buffer.byteLength(password) > 72)
-      return res.status(400).json({message:'Use at least 12 characters and at most 72 UTF-8 bytes.'});
+    if (typeof password !== 'string' || password.trim().length < 6 || Buffer.byteLength(password) > 72)
+      return res.status(400).json({message:'Use at least 6characters and at most 72 UTF-8 bytes.'});
     if (typeof name !== 'string' || !name.trim() || name.length > 120 || typeof email !== 'string' || email.length > 254)
       return res.status(400).json({message:'Check your name and email.'});
     
