@@ -3,7 +3,14 @@
   <h1>ShopNest</h1>
   <p>A MERN storefront for browsing products, placing cash-on-delivery orders and managing inventory.</p>
   <p><strong>React 18 · Vite 8 · Redux Toolkit · Express 5 · MongoDB</strong></p>
+  <p><a href="https://shopnest-akki.onrender.com"><strong>Open live demo</strong></a> · <a href="https://shopnest-akki.onrender.com/shop">Browse products</a></p>
 </div>
+
+## Try the demo
+
+Open **Ask ShopNest** and type “Phones under 20000”. Compare two products, add one to your cart and check a delivery PIN. You can explore checkout without placing an order. Submitting a cash-on-delivery order saves it and changes inventory.
+
+The first request after inactivity can take a minute. Email OTP and order confirmations need separate email setup.
 
 ## How it works
 
@@ -12,13 +19,19 @@ A shopper can search for a phone within a budget, compare two models, check a de
 | Area | Features |
 | --- | --- |
 | Discovery | Category filters, sorting, wishlist, image zoom and recently viewed products |
-| Ask ShopNest | Rule-based catalogue search and product comparison. Try “Phones under 20000” or “Compare Oppo A57 vs Realme C35”. |
+| Ask ShopNest | Rule-based budget search and product comparison. Try “Compare Oppo A57 vs Realme C35”. |
 | Checkout | Saved addresses, Indian PIN lookup, delivery estimates, coupon pricing and cash on delivery |
 | Orders | Status notifications, eligible cancellations, stock restoration and printable demo invoices |
 | Account | JWT login, profile editing, password recovery by email OTP and product reviews |
-| Administration | Product and order management, customer directory and inventory metrics |
+| Administration | Product editing with live image previews, consistent category names, order management, customer directory and inventory metrics |
 
 Delivery estimates are illustrative. Online payments require separate Razorpay test credentials and verification. Use cash on delivery for the demo.
+
+## Product images and categories
+
+In **Admin → Add Product**, paste a direct HTTPS image link or use a bundled image. For example, if you add `frontend/public/shopnest-demo/headphones.webp` to the repository, enter `/shopnest-demo/headphones.webp` in the editor. Include the file in your next deployment. The editor previews the image and saves its path without requiring Cloudinary credentials.
+
+The editor and shop treat `electronics` and `Electronics` as the same category. To preview changes to existing records without writing to MongoDB, run `node backend/normalizeCategories.cjs`.
 
 ## Project layout
 
@@ -51,7 +64,6 @@ Use Node.js 22.18 or a compatible release, npm and a MongoDB database that suppo
 | `JWT_SECRET` | Strong, private, randomly generated value unique to the environment |
 | `NODE_ENV`, `PORT` | Use development and 5000 locally. In production use production and the host-provided port. |
 | `FRONTEND_URL` | Exact site origin including scheme, without a trailing slash |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Image uploads |
 | `GMAIL_USER`, `GMAIL_PASS` | Gmail sender and app password for OTP delivery on SMTP-capable hosts |
 | `SHOPNEST_EMAIL` | Set to `true` to enable automatic order confirmations |
 | `SHOPNEST_PINS` | Optional comma-separated serviceable PIN codes. Blank allows all recognized PINs. |
@@ -59,16 +71,29 @@ Use Node.js 22.18 or a compatible release, npm and a MongoDB database that suppo
 
 Keep credentials in server environment variables. Check that the tracked example file contains placeholders only. PIN verification uses a third-party postal lookup and can temporarily block checkout during outages.
 
-## Production
+## Deploy on Render
 
 Deploy one Node web service from the repository root. Express serves the Vite output from `frontend/build` and handles the API on the same origin.
 
 | Setting | Value |
 | --- | --- |
+| Branch | `main` |
 | Build | `npm run render-build` |
 | Start | `npm start` |
 | Environment | `NODE_ENV=production` plus the backend settings above |
 | Read-only smoke test | `npm run smoke` against a running local production service |
+
+Set `FRONTEND_URL` to your deployed origin. For this demo, use `https://shopnest-akki.onrender.com`.
+
+### Check the live deployment
+
+```sh
+node shopnest-smoke.cjs https://shopnest-akki.onrender.com
+```
+
+The script checks the app HTML at `/` and `/shop`, then prints the product count from `/api/products`. If the service is waking up and the 15-second check times out, open the demo, wait for it to load and rerun the command.
+
+### Test production locally
 
 Stop development servers before testing production locally. In PowerShell run `npm run render-build`, then `$env:NODE_ENV="production"` and `npm start`. Run the smoke test from a second terminal. After stopping the server, remove the temporary setting with `Remove-Item Env:NODE_ENV`.
 
