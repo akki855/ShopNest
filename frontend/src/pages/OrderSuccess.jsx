@@ -1,9 +1,11 @@
+import {DemoReceipt} from './StudentDemo';
 // SHOPNEST CHECKOUT V1
 import React from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {money} from './basketMath';
 export default function OrderSuccess(){
-  const receipt=useLocation().state?.receipt;
+  const {receipt,demo}=useLocation().state||{};
+  if(demo)return <DemoReceipt demo={demo}/>;
   return <main className="sn-store bag-empty">
     <h1>{receipt?'Order confirmed':'Order details'}</h1>
     {receipt&&<>

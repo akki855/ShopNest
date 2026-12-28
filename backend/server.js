@@ -1,6 +1,6 @@
 const express = require('express');
 const dotenv = require('dotenv');
-const cors = require('cors');
+const security = require('./middleware/security');
 const connectDB = require('./config/db');
 const path = require('path');
 
@@ -9,19 +9,15 @@ const path = require('path');
 dotenv.config();
 const app = express();
 
-// Set CORS for frontend URL / allow single-node deploy
-app.use(cors({
-  origin: ['http://localhost:3000', 'http://127.0.0.1:3000', process.env.FRONTEND_URL],
-  credentials: true
-}));
-
-app.use(express.json());
+security.configure(app, express);
 
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/products', require('./routes/productRoutes'));
 app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/payment', require('./routes/paymentRoutes'));
 app.use('/api/analytics', require('./routes/analyticsRoutes'));
+
+security.fallback(app);
 
 // Serve frontend in production
 if (process.env.NODE_ENV === 'production') {
@@ -36,26 +32,14 @@ if (process.env.NODE_ENV === 'production') {
   });
 }
 
-//const PORT = process.env.PORT || 5000;
-//app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.use(security.errors);
 const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
-  try {
-    await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } //catch (error) {
-   // console.error('Failed to start server:', error.message);
-    //process.exit(1);
-
-       catch (error) {
-    console.error(`MongoDB connection failed: ${error.message}`);
-    throw error;
-       }
-  
-};
-
-startServer();
+async function startServer() {
+  if (!process.env.JWT_SECRET || !process.env.MONGO_URI) throw Error('Missing configuration');
+  await connectDB();
+  app.listen(PORT, () => console.log('Server running on port ' + PORT));
+}
+startServer().catch(() => {
+  console.error('Startup failed. Check the database and environment settings.');
+  process.exitCode = 1;
+});
