@@ -1,4 +1,46 @@
 
+// const mongoose = require('mongoose');
+// const dotenv = require('dotenv');
+// const bcrypt = require('bcryptjs');
+// const User = require('./models/User');
+// const Product = require('./models/Product');
+// const connectDB = require('./config/db');
+
+// dotenv.config();
+
+// const importData = async () => {
+//   try {
+//     await connectDB();
+
+//     if (!process.env.ADMIN_PASSWORD) {
+//   throw new Error('ADMIN_PASSWORD is required');
+// }
+
+//     // WARNING: These delete all users and products
+//     await User.deleteMany();
+//     await Product.deleteMany();
+
+//     const salt = await bcrypt.genSalt(10);
+
+//     if (!process.env.ADMIN_PASSWORD) {
+//   throw new Error('ADMIN_PASSWORD is required');
+// }
+
+// const password = await bcrypt.hash(
+//   process.env.ADMIN_PASSWORD,
+//   salt
+// );
+//     //const hashedPassword = await bcrypt.hash('pass', salt);
+
+//     await User.create({
+//       name: 'Admin User',
+//       email: 'admin@shopnest.com',
+//       password: hashedPassword,
+//       role: 'admin'
+//     });
+
+//     const products = [
+
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const bcrypt = require('bcryptjs');
@@ -10,23 +52,26 @@ dotenv.config();
 
 const importData = async () => {
   try {
-    await connectDB();
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Database seeding is disabled in production');
+    }
 
-    // WARNING: These delete all users and products
-    await User.deleteMany();
-    await Product.deleteMany();
+    if (!process.env.ADMIN_PASSWORD?.trim()) {
+      throw new Error('ADMIN_PASSWORD is required');
+    }
 
     const salt = await bcrypt.genSalt(10);
 
-    if (!process.env.ADMIN_PASSWORD) {
-  throw new Error('ADMIN_PASSWORD is required');
-}
+    const hashedPassword = await bcrypt.hash(
+      process.env.ADMIN_PASSWORD,
+      salt
+    );
 
-const password = await bcrypt.hash(
-  process.env.ADMIN_PASSWORD,
-  salt
-);
-    //const hashedPassword = await bcrypt.hash('pass', salt);
+    await connectDB();
+
+    // WARNING: Deletes all existing users and products
+    await User.deleteMany();
+    await Product.deleteMany();
 
     await User.create({
       name: 'Admin User',
