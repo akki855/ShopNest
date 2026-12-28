@@ -16,7 +16,7 @@ export default defineConfig({
 // {
 //   "name": "frontend",
 //   "version": "0.1.0",
-//   "author": "Shivansh Vasu",
+//   "author": "Ankit Kumar Gupta",
 //   "private": true,
 //   "dependencies": {
 //     "@reduxjs/toolkit": "^2.1.0",
