@@ -75,20 +75,24 @@ export default function Checkout(){
     const result=await request('verify',response);
     done(result.receipt);
   }
-  function demoComplete(kind){
-    const demo={method:kind,total,id:'DEMO-'+window.crypto.randomUUID().slice(0,8).toUpperCase()};
-    navigate('/ordersuccess',{state:{demo},replace:true});
-  }
-  async function submit(){
+  async function submit(cardApproved=false){
     const body={items:items.map(i=>({productId:i.productId,qty:i.qty})),code,address,expected:Math.round(total*100)};
-    if(method==='student')return demoComplete('student');
-    if(method==='mock'){setShowDemo(true);return;}
+    if(method==='mock'&&!cardApproved){setShowDemo(true);return;}
     const fingerprint=Array.from(new Uint8Array(await window.crypto.subtle.digest('SHA-256',
       new TextEncoder().encode(JSON.stringify([body,method]))))).join('.');
-    const key='sn-attempt:'+owner;
+    const simulated=method==='student'||method==='mock';
+    const key=(simulated?'sn-demo-attempt:':'sn-attempt:')+owner;
     const prev=JSON.parse(sessionStorage.getItem(key)||'null');
     body.token=prev?.fingerprint===fingerprint?prev.token:window.crypto.randomUUID();
     sessionStorage.setItem(key,JSON.stringify({fingerprint,token:body.token}));
+    if(simulated){
+      const result=await request('demo',{...body,kind:method});
+      if(!result.receipt?.simulated)throw Error('Check Profile for your demo order.');
+      sessionStorage.removeItem(key);
+      dispatch(clearCart());
+      navigate('/ordersuccess',{state:{receipt:result.receipt},replace:true});
+      return;
+    }
     if(method==='order'&&!window.Razorpay)throw new Error('Razorpay could not load. Check your connection.');
     const result=await request(method,body);
     if(result.receipt)return done(result.receipt);
@@ -148,10 +152,10 @@ export default function Checkout(){
         <label><input type="radio" name="method" checked={method==='student'} onChange={()=>setMethod('student')}/> <span>Student Bypass<small>No Razorpay or card needed. Get a demo receipt.</small></span></label>
       </fieldset>
         <button type="submit" value="place" disabled={busy} className="sn-action">{busy?'Processing…':(method==='student'?'Student Bypass · ':method==='mock'?'Try dummy card · ':method==='cod'?'Place COD order · ':'Test payment · ')+money(total)}</button>
-        <p className="sn-demo-hint">{method==='student'||method==='mock'?'Demo only. No charge, saved order or stock change.':'Placing an order updates the database and stock.'}</p>
+        <p className="sn-demo-hint">{method==='student'||method==='mock'?'Saved in Profile as a demo. No real charge, shipment or stock change.':'Placing an order updates the database and stock.'}</p>
       </div>
     </form>}
-    {showDemo&&<StudentDemo amount={total} onClose={()=>setShowDemo(false)} onFinish={()=>demoComplete('mock')}/>}
+    {showDemo&&<StudentDemo amount={total} onClose={()=>setShowDemo(false)} onFinish={()=>{setShowDemo(false);perform(()=>submit(true));}}/>}
   </main>;
 }
 

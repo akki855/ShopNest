@@ -125,6 +125,7 @@ router.post('/verify',route(async(owner,b,req)=>{
     Number(p.amount)===Math.round(intent.quote.totalAmount*100)&&!Number(p.amount_refunded),'Test payment not confirmed. Retry verification.');
   return finish(id,owner,intent.address,intent.quote,pid,req.user.email);
 }));
+require('./demoOrders')({router,mongoose,key,quote,route,shipping,check,Product});
 module.exports=router;
 
 // PREVIOUS VERSION - before PIN checker

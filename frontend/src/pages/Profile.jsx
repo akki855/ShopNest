@@ -1,3 +1,4 @@
+import DemoHistory from './DemoHistory';
 // ACCOUNT PANEL V1
 import AccountPanel from './AccountPanel';
 // SHOPNEST TRACK V1
@@ -60,10 +61,12 @@ export default function Profile() {
     <AccountPanel key={user._id||user.id||user.email}/>
     <section>
       <h2>Order history</h2>
+      <DemoHistory key={user._id||user.id||user.email} user={user}/>
+      <h3>Standard orders</h3>
       {failed ? <div role="alert">Couldn’t load your orders. <button onClick={()=>setAttempt(n=>n+1)}>Retry</button></div>
         : !orders ? <p role="status">Loading orders…</p>
         : !orders.length ? <div className="sn-first">
-            <h3>No orders yet</h3>
+            <h3>No standard orders yet</h3>
             <p>Your purchases will appear here once you place an order.</p>
             <Link className="btn" to="/shop">Browse products →</Link>
           </div>

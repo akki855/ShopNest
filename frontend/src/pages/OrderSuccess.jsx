@@ -7,10 +7,10 @@ export default function OrderSuccess(){
   const {receipt,demo}=useLocation().state||{};
   if(demo)return <DemoReceipt demo={demo}/>;
   return <main className="sn-store bag-empty">
-    <h1>{receipt?'Order confirmed':'Order details'}</h1>
+    <h1>{receipt?.simulated?'Demo order confirmed':receipt?'Order confirmed':'Order details'}</h1>
     {receipt&&<>
       <p>Reference #{receipt.id}</p>
-      <h3>{receipt.method==='COD'?'Due on delivery':'Test payment confirmed'} · {money(receipt.total)}</h3>
+      <h3>{receipt.simulated?receipt.method+' · Simulated payment · No charge':receipt.method==='COD'?'Due on delivery':'Test payment confirmed'} · {money(receipt.total)}</h3>
     </>}
     <Link className="sn-action" to="/profile">View order history →</Link>
     <Link to="/shop">Continue shopping</Link>
