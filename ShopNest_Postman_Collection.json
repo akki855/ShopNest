@@ -93,7 +93,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZThhNTNjYzgwZTc1NTE4YmEwMWRhYSIsImlhdCI6MTc3Njg1NDM0OCwiZXhwIjoxNzc5NDQ2MzQ4fQ.--m4sCuAYuZwS0cRDNRR7uDzt6cIYMTwcmFno_RD5W8",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -139,7 +139,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg0NTgyMCwiZXhwIjoxNzc5NDM3ODIwfQ.YAl0_krpdXnh4YUYZOnsaT-gOyOkVwOmxdPtjGqcfm8",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -175,7 +175,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg0NTgyMCwiZXhwIjoxNzc5NDM3ODIwfQ.YAl0_krpdXnh4YUYZOnsaT-gOyOkVwOmxdPtjGqcfm8",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -208,7 +208,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg0ODE0MiwiZXhwIjoxNzc5NDQwMTQyfQ.AzBNVvkuoxFQ6dC27wgXPkGbuplZv7FWRkVAKW5FPjs",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -280,7 +280,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg0ODE0MiwiZXhwIjoxNzc5NDQwMTQyfQ.AzBNVvkuoxFQ6dC27wgXPkGbuplZv7FWRkVAKW5FPjs",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -337,7 +337,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg0ODE0MiwiZXhwIjoxNzc5NDQwMTQyfQ.AzBNVvkuoxFQ6dC27wgXPkGbuplZv7FWRkVAKW5FPjs",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -399,7 +399,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZThhNTNjYzgwZTc1NTE4YmEwMWRhYSIsImlhdCI6MTc3Njg1NDM0OCwiZXhwIjoxNzc5NDQ2MzQ4fQ.--m4sCuAYuZwS0cRDNRR7uDzt6cIYMTwcmFno_RD5W8",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -451,7 +451,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg1MjIwMiwiZXhwIjoxNzc5NDQ0MjAyfQ.AlqHeCYBvRGsC5qhqDFXzYaElbUeU82fDU2dkMRr6Mk",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -500,7 +500,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg1MjIwMiwiZXhwIjoxNzc5NDQ0MjAyfQ.AlqHeCYBvRGsC5qhqDFXzYaElbUeU82fDU2dkMRr6Mk",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -554,7 +554,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg1MjIwMiwiZXhwIjoxNzc5NDQ0MjAyfQ.AlqHeCYBvRGsC5qhqDFXzYaElbUeU82fDU2dkMRr6Mk",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
@@ -612,7 +612,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZTg4MzA5NzBmYzk5N2VmYzVlZDJmZSIsImlhdCI6MTc3Njg1MjIwMiwiZXhwIjoxNzc5NDQ0MjAyfQ.AlqHeCYBvRGsC5qhqDFXzYaElbUeU82fDU2dkMRr6Mk",
+                  "value": "{{token}}",
                   "type": "string"
                 }
               ]
