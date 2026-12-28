@@ -1,0 +1,34 @@
+dialog.sn-sim{margin:auto;width:min(410px,92vw);max-height:90dvh;box-sizing:border-box;background:#14151b;color:#f8fafc;border:1px solid #393c46;border-radius:22px;padding:26px;text-align:left;box-shadow:0 26px 90px #0006}
+.sn-sim::backdrop{background:#040610b8;backdrop-filter:blur(4px)}
+.sn-sim-top{display:flex;align-items:center;justify-content:space-between}
+.sn-sim-top span,.sn-sim-label{font-weight:700;letter-spacing:.14em;font-size:12px;color:#fb923c}
+.sn-sim h2{font-size:24px;color:inherit;margin:12px 0 4px}
+.sn-sim-total{font-size:32px;overflow-wrap:anywhere}
+.sn-sim p,.sn-demo-hint{font-size:14px;line-height:1.5;margin:12px 0}
+.sn-sim p{color:#c8cbd5}
+.sn-sim-id{background:#242631;padding:14px;border-radius:12px;margin:18px 0}
+.sn-sim button{display:block;width:100%;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:12px;border:1px solid #494b55;border-radius:12px;margin-top:8px}
+.sn-sim .sn-sim-primary{background:#ff852e;color:#151519;font-weight:bold;border-color:transparent}
+.sn-sim-top button{width:36px;margin:0;padding:3px;font-size:23px}
+.sn-sim button:hover{border-color:#ff852e}
+.sn-sim button:focus-visible{outline:3px solid #8bcaff}
+.sn-delivery>form{align-items:start}
+.sn-delivery .sn-pay-side{min-width:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.sn-pay-side .bag-summary{position:static}
+.sn-delivery .sn-pay-side fieldset{padding:clamp(14px,2vw,24px);margin:0}
+.sn-delivery .sn-pay-side fieldset h3:nth-last-of-type(1){margin:0 0 16px}
+.sn-delivery .sn-pay-side fieldset label{display:grid;grid-template-columns:18px 1fr;align-items:center;gap:12px;padding:14px;border:1px solid var(--sn-line);border-radius:12px;margin:10px 0;cursor:pointer}
+.sn-pay-side label:has(input:checked){border-color:var(--sn-accent)!important;background:#fb852212}
+.sn-pay-side label input{width:17px;height:17px;margin:0}
+.sn-pay-side label small{display:block;font-size:14px;color:var(--sn-muted);margin-top:4px;line-height:1.4}
+.sn-pay-side .sn-action,.sn-pay-side .sn-demo-hint{margin:0}
+.sn-delivery dialog.sn-sim form.sn-sample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.sn-sample>:not(label),.sn-sample label:first-child{grid-column:1/-1}
+.sn-sim .sn-sample label{margin:0;font-size:14px}
+.sn-sample input{display:block;box-sizing:border-box;color:#fff;background:#0b0c10;border:1px solid #525461;border-radius:9px;padding:12px 9px;width:100%;font:16px monospace;margin-top:7px}
+.sn-sample input::placeholder{color:#a1a6b2}
+.sn-sim .sn-fill{color:#ffaf68;border-color:#976034}
+.sn-sim .sn-sample button{margin:0}
+.sn-sim .sn-sample [role=alert]{color:#ffad95;margin:0}
+@media(max-width:820px){.sn-delivery>form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){dialog.sn-sim{padding:16px}}

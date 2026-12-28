@@ -1,3 +1,4 @@
+import {StudentDemo} from './StudentDemo';
 import PinCheck from './PinCheck';
 // SHOPNEST CHECKOUT V1
 import React,{useContext,useEffect,useRef,useState} from 'react';
@@ -26,6 +27,7 @@ export default function Checkout(){
   const [saved,setSaved]=useState([]);
   const [method,setMethod]=useState('cod');
   const [online,setOnline]=useState(false);
+  const [showDemo,setShowDemo]=useState(false);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   const lock=useRef(false);
@@ -73,8 +75,14 @@ export default function Checkout(){
     const result=await request('verify',response);
     done(result.receipt);
   }
+  function demoComplete(kind){
+    const demo={method:kind,total,id:'DEMO-'+window.crypto.randomUUID().slice(0,8).toUpperCase()};
+    navigate('/ordersuccess',{state:{demo},replace:true});
+  }
   async function submit(){
     const body={items:items.map(i=>({productId:i.productId,qty:i.qty})),code,address,expected:Math.round(total*100)};
+    if(method==='student')return demoComplete('student');
+    if(method==='mock'){setShowDemo(true);return;}
     const fingerprint=Array.from(new Uint8Array(await window.crypto.subtle.digest('SHA-256',
       new TextEncoder().encode(JSON.stringify([body,method]))))).join('.');
     const key='sn-attempt:'+owner;
@@ -131,15 +139,19 @@ export default function Checkout(){
           setMessage('Address saved.');
         });
       }}>Save address for later</button>
-        <h3>Payment method</h3>
-        <label><input type="radio" name="method" checked={method==='cod'} onChange={()=>setMethod('cod')}/> Cash on delivery</label>
-        <label><input type="radio" name="method" checked={method==='order'} disabled={!online} onChange={()=>setMethod('order')}/> Razorpay test {online?'':'· test keys required'}</label>
+        </fieldset>
+      <div className="sn-pay-side"><BasketSummary items={items} code={code}/>
+        <fieldset disabled={busy}><h3>Payment method</h3>
+        <label><input type="radio" name="method" checked={method==='cod'} onChange={()=>setMethod('cod')}/> <span>Cash on delivery<small>Place an order and pay on arrival.</small></span></label>
+        {online&&(<label><input type="radio" name="method" checked={method==='order'} disabled={!online} onChange={()=>setMethod('order')}/> Razorpay test {online?'':'· test keys required'}</label>)}
+        <label><input type="radio" name="method" checked={method==='mock'} onChange={()=>setMethod('mock')}/> <span>Razorpay demo<small>Try a dummy card, expiry and CVV.</small></span></label>
+        <label><input type="radio" name="method" checked={method==='student'} onChange={()=>setMethod('student')}/> <span>Student Bypass<small>No Razorpay or card needed. Get a demo receipt.</small></span></label>
       </fieldset>
-      <div><BasketSummary items={items} code={code}/>
-        <button type="submit" value="place" disabled={busy} className="sn-action">{busy?'Processing…':(method==='cod'?'Place COD order · ':'Test payment · ')+money(total)}</button>
-        <p>Demo store. Placing an order updates the database and stock.</p>
+        <button type="submit" value="place" disabled={busy} className="sn-action">{busy?'Processing…':(method==='student'?'Student Bypass · ':method==='mock'?'Try dummy card · ':method==='cod'?'Place COD order · ':'Test payment · ')+money(total)}</button>
+        <p className="sn-demo-hint">{method==='student'||method==='mock'?'Demo only. No charge, saved order or stock change.':'Placing an order updates the database and stock.'}</p>
       </div>
     </form>}
+    {showDemo&&<StudentDemo amount={total} onClose={()=>setShowDemo(false)} onFinish={()=>demoComplete('mock')}/>}
   </main>;
 }
 
