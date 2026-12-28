@@ -22,7 +22,7 @@ const importData = async () => {
     await User.create({
       name: 'Admin User',
       email: 'admin@shopnest.com',
-      password: hashedPassword,//password123
+      password: hashedPassword,
       role: 'admin'
     });
 
